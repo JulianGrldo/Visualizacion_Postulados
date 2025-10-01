@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" href="https://russellbedford.com.co/wp-content/uploads/2022/04/cropped-favicon-32x32.png" sizes="32x32">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Postulaciones</title>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <style>
+    th, td { text-align: center; vertical-align: middle; }
+    body {
+      background: linear-gradient(135deg, #e3f0ff 0%, #fff 100%);
+      min-height: 100vh;
+    }
+    .bg-naranja { background: #ff7f32; }
+    .text-naranja { color: #ff7f32; }
+    .text-azul-oscuro { color: #001871; }
+    .rounded-2xl { border-radius: 1.25rem; }
+    .shadow-2xl { box-shadow: 0 8px 32px rgba(0,24,113,0.12); }
+    /* Animación fade-in para la tabla y títulos */
+    .fade-in-table, .fade-in-title {
+      animation: fadeInTable 1s cubic-bezier(.23,1.01,.32,1) forwards;
+    }
+    @keyframes fadeInTable {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* Resaltar fila al pasar el cursor */
+    tbody tr {
+      transition: background 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    tbody tr:hover {
+      background: #e3f0ff; /* azul claro de la paleta */
+      box-shadow: 0 2px 12px rgba(0, 24, 113, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-md sticky top-0 z-10">
+    <div class="flex items-center justify-between px-8 py-4 relative">
+      <img src="https://i.ibb.co/ccQqcHXj/RUSSSELL.png" alt="Logo Russell Bedford" style="height:70px;" />
+      <div class="flex items-center gap-4">
+        <span id="user-name" class="text-blue-900 font-bold text-lg"></span>
+        <button id="logout-btn" class="bg-naranja text-white font-bold py-2 px-6 rounded-lg text-lg hover:opacity-90 transition-opacity">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main class="container mx-auto px-6 py-8">
+    <h2 class="text-2xl font-extrabold text-center mt-12 mb-4 text-blue-900 fade-in-title tracking-tight drop-shadow-lg">CANDIDATOS PENDIENTES</h2>
+    <div class="overflow-x-auto fade-in-table">
+      <div class="bg-white rounded-2xl shadow-2xl p-6 mb-12 border border-blue-100">
+        <table class="min-w-full">
+          <thead class="bg-blue-900 text-white">
+            <tr>
+              <th class="py-3 px-4 text-center align-middle">Nombre</th>
+              <th class="py-3 px-4 text-center align-middle">Cédula</th>
+              <th class="py-3 px-4 text-center align-middle">Email</th>
+              <th class="py-3 px-4 text-center align-middle">Cargo</th>
+              <th class="py-3 px-4 text-center align-middle">Fecha de registro</th>
+              <th class="py-3 px-4 text-center align-middle">CV</th>
+              <th class="py-3 px-4 text-center align-middle">Revisado</th>
+            </tr>
+          </thead>
+          <tbody id="postulaciones-body">
+            <!-- Filas generadas por JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+  <h2 class="text-2xl font-extrabold text-center mt-12 mb-4 text-blue-900 fade-in-title tracking-tight drop-shadow-lg">CANDIDATOS REVISADOS</h2>
+    <div class="overflow-x-auto fade-in-table">
+      <div class="bg-white rounded-2xl shadow-2xl p-6 mb-12 border border-blue-100">
+        <table class="min-w-full">
+          <thead class="bg-blue-900 text-white">
+            <tr>
+              <th class="py-3 px-4 text-center align-middle">Nombre</th>
+              <th class="py-3 px-4 text-center align-middle">Cédula</th>
+              <th class="py-3 px-4 text-center align-middle">Email</th>
+              <th class="py-3 px-4 text-center align-middle">Cargo</th>
+              <th class="py-3 px-4 text-center align-middle">Fecha de registro</th>
+              <th class="py-3 px-4 text-center align-middle">CV</th>
+              <th class="py-3 px-4 text-center align-middle">Revisado</th>
+            </tr>
+          </thead>
+          <tbody id="postulaciones-revisadas-body">
+            <!-- Filas generadas por JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Modal para vista previa de CV -->
+    <div id="cv-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,24,113,0.7);z-index:99999;justify-content:center;align-items:center;">
+  <div style="background:white;max-width:90vw;max-height:80vh;border-radius:1rem;box-shadow:0 8px 32px rgba(0,0,0,0.18);padding:2rem;text-align:center;position:relative;">
+        <h3 id="cv-modal-nombre" class="text-xl font-bold text-blue-900 mb-4"></h3>
+        <div id="cv-preview-content"></div>
+        <div style="width:100%;display:flex;justify-content:center;margin-top:2rem;">
+          <button id="close-cv-modal" class="bg-naranja text-white font-bold py-2 px-6 rounded-lg text-lg hover:opacity-90 transition-opacity" style="margin-bottom:2rem;">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- ...existing code... -->
+  <script src="visualizador.js"></script>
+  <footer class="text-white text-center p-6 mt-12" style="background:#001871;">
+    <p>&copy; 2025 Russell Bedford.</p>
+  </footer>
+  <style>
+    body {
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 90px;
+    }
+    footer {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      z-index: 100;
+    }
+  </style>
+</body>
+</html>

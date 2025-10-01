@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro - Postulaciones Russell Bedford</title>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+  <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-md text-center">
+    <img src="https://i.ibb.co/ccQqcHXj/RUSSSELL.png" alt="Logo Russell Bedford" style="display:block;margin:2rem auto 1rem auto;height:70px;" />
+    <h1 class="text-2xl font-bold mb-6 text-azul-oscuro">Registro de Usuario</h1>
+    <form id="register-form">
+      <input type="email" id="reg-email" name="reg-email" placeholder="Correo electrónico" required class="w-full mb-3 p-3 rounded-lg border border-gray-300" />
+      <input type="password" id="reg-password" name="reg-password" placeholder="Contraseña" required class="w-full mb-3 p-3 rounded-lg border border-gray-300" />
+      <button type="submit" class="bg-naranja text-white font-bold py-3 px-8 rounded-lg text-lg hover:opacity-90 transition-opacity w-full">Registrarse</button>
+    </form>
+    <button id="go-login" class="bg-azul-oscuro text-white font-bold py-2 px-6 rounded-lg text-lg hover:opacity-90 transition-opacity w-full mt-4">Volver al login</button>
+    <div id="register-success" class="text-green-600 mt-4 hidden">Registro exitoso. Ahora puedes iniciar sesión.</div>
+    <div id="register-error" class="text-red-600 mt-4 hidden"></div>
+  </div>
+  <script src="register.js"></script>
+</body>
+</html>
